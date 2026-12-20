@@ -1,0 +1,17 @@
+/* Match the lowest-price row to the sidrena-cijena row (14px, 12px on mobile).
+ * !important beats the plugin's inline em size and theme price rules. */
+.lowest_price,
+.lowest_price .lowest_amount,
+.lowest_price .woocommerce-Price-amount,
+.lowest_price bdi {
+	font-size: 14px !important;
+}
+
+@media (max-width: 767px) {
+	.lowest_price,
+	.lowest_price .lowest_amount,
+	.lowest_price .woocommerce-Price-amount,
+	.lowest_price bdi {
+		font-size: 12px !important;
+	}
+}

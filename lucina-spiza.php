@@ -29,6 +29,7 @@ foreach ( array(
 	'eracuni.php',
 	'eracuni-monitor.php',
 	'email-texts.php',
+	'price-display.php',
 ) as $lucina_spiza_module ) {
 	$lucina_spiza_path = LUCINA_SPIZA_DIR . '/' . $lucina_spiza_module;
 
