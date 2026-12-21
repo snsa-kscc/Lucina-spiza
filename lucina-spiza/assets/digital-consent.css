@@ -1,15 +1,21 @@
-/* Express buttons stay inert until the consent box is ticked (see digital-consent.js).
- * The server rejects such orders anyway; this only avoids a failing wallet sheet. */
+/* While the consent box is unticked, a transparent layer sits over the wallet
+ * buttons so a click reaches digital-consent.js (Stripe's iframes swallow clicks)
+ * and shows the checkbox error, as the order button does. The server rejects
+ * such orders anyway. */
 .lucina-consent-missing .wc-block-components-express-payment__event-buttons {
-	pointer-events: none;
-	opacity: 0.35;
+	position: relative;
 }
 
-.lucina-consent-missing .wc-block-components-express-payment::after {
-	content: "Za Apple Pay / Google Pay najprije označite pristanak za isporuku digitalnog sadržaja pri dnu stranice.";
-	display: block;
-	margin-top: 0.5em;
-	font-size: 14px;
-	color: #b32d2e;
-	text-align: center;
+.lucina-consent-missing .wc-block-components-express-payment__event-buttons::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	cursor: pointer;
+}
+
+/* The gift and consent checkboxes need no "Dodatno" section heading. The
+ * fieldset keeps its screen-reader legend. */
+.wc-block-checkout__additional-fields .wc-block-components-checkout-step__heading {
+	display: none;
 }

@@ -64,8 +64,9 @@ exempts only non-`HR` billing countries.
 - `lucina-spiza/vat.php` — per-country VAT regexes + Croatian OIB checksum.
 - `lucina-spiza/eracuni.php` — passes `_billing_eu_vat_number` to Eurofaktura.
 - `lucina-spiza/digital-consent.php` — enforces the ThemeHigh `digital_content_consent`
-  checkbox server-side (Apple/Google Pay skip browser validation), greys out
-  express buttons until ticked, translates ThemeHigh Yes/No to Da/Ne in emails.
+  checkbox server-side (Apple/Google Pay skip browser validation), makes express
+  buttons show the checkbox error like the order button while unticked, hides the
+  "Dodatno" heading, translates ThemeHigh Yes/No to Da/Ne in emails.
 - ThemeHigh field keys (do not rename): `thwcfe-block/is_company_invoice`,
   `thwcfe-block/_billing_eu_vat_number`.
 
