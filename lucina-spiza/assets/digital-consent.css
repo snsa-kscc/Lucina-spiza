@@ -6,7 +6,7 @@
 }
 
 .lucina-consent-missing .wc-block-components-express-payment::after {
-	content: "Za Apple Pay / Google Pay najprije označite pristanak za isporuku digitalnog sadržaja pri dnu stranice.";
+	content: "Za Apple Pay / Google Pay najprije iznad označite pristanak za isporuku digitalnog sadržaja.";
 	display: block;
 	margin-top: 0.5em;
 	font-size: 14px;

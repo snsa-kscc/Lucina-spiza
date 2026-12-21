@@ -60,7 +60,7 @@ add_action(
 		if ( ! wc_string_to_bool( $consent ) ) {
 			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
 				'lucina_spiza_consent_required',
-				'Za dovršetak narudžbe označite pristanak na isporuku digitalnog sadržaja (pri dnu stranice za plaćanje).',
+				'Za dovršetak narudžbe označite pristanak na isporuku digitalnog sadržaja (odjeljak „Dodatno”).',
 				400
 			);
 		}
