@@ -1,25 +1,51 @@
 /**
- * Keep Apple Pay / Google Pay disabled until the digital-content consent box is ticked.
+ * Make Apple Pay / Google Pay behave like "Naruči s obvezom plaćanja" when the
+ * digital-content consent box is not ticked: show the checkbox's validation error
+ * and scroll to it, instead of opening the wallet sheet.
  *
- * Only a class on <body> is toggled; the express buttons and the note are styled
- * from CSS, so nothing is inserted into the React-rendered checkout.
+ * The wallet buttons live in Stripe iframes, so their clicks never reach this
+ * document. While consent is missing, a transparent layer from
+ * digital-consent.css covers them; a click on it lands on the buttons' wrapper.
+ * Only a class on <body> is toggled, nothing is inserted into the React tree.
  */
 ( function () {
 	var SELECTOR = 'input[id$="-digital_content_consent"]';
+	var BUTTONS = '.wc-block-components-express-payment__event-buttons';
 	var CLASS = 'lucina-consent-missing';
 
-	function sync() {
-		var box = document.querySelector( SELECTOR );
-		document.body.classList.toggle( CLASS, !! box && ! box.checked );
+	function box() {
+		return document.querySelector( SELECTOR );
 	}
 
-	// The checkbox is rendered (and re-rendered) by the block checkout after load.
+	function sync() {
+		var el = box();
+		document.body.classList.toggle( CLASS, !! el && ! el.checked );
+	}
+
 	document.addEventListener( 'change', function ( event ) {
 		if ( event.target.matches && event.target.matches( SELECTOR ) ) {
 			sync();
 		}
 	} );
 
+	document.addEventListener( 'click', function ( event ) {
+		var el = box();
+		if ( ! el || el.checked || ! event.target.closest || ! event.target.closest( BUTTONS ) ) {
+			return;
+		}
+
+		event.preventDefault();
+
+		// Same error the order button reveals: WooCommerce keeps it registered but hidden.
+		if ( window.wp && wp.data ) {
+			wp.data.dispatch( 'wc/store/validation' ).showValidationError( el.id );
+		}
+
+		el.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		el.focus( { preventScroll: true } );
+	}, true );
+
+	// The checkbox is rendered (and re-rendered) by the block checkout after load.
 	var scheduled = false;
 	new MutationObserver( function () {
 		if ( ! scheduled ) {

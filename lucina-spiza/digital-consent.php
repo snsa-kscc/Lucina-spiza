@@ -10,8 +10,8 @@
  *
  * 1. Rejects any Store API checkout whose request does not carry the consent,
  *    before payment is taken.
- * 2. Greys out the express buttons until the box is ticked, with a note pointing
- *    to it, so customers are not sent into a wallet sheet that will fail.
+ * 2. Makes the express buttons behave like the order button while the box is
+ *    unticked: a click shows the checkbox error instead of opening the wallet.
  * 3. Translates ThemeHigh's "Yes"/"No" (no Croatian translation ships) so the
  *    consent and gift lines in order e-mails read "Da"/"Ne".
  *
@@ -60,7 +60,7 @@ add_action(
 		if ( ! wc_string_to_bool( $consent ) ) {
 			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
 				'lucina_spiza_consent_required',
-				'Za dovršetak narudžbe označite pristanak na isporuku digitalnog sadržaja (odjeljak „Dodatno”).',
+				'Za dovršetak narudžbe označite pristanak na isporuku digitalnog sadržaja.',
 				400
 			);
 		}
