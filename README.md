@@ -11,7 +11,7 @@ A WordPress/WooCommerce webshop where Luce sells online cooking masterclasses.
 
 ## What lives here
 
-This repository contains a WordPress must-use plugin that holds site-specific customizations for the checkout flow, gift downloads, and e-invoicing (e-Računi). Keeping them in `mu-plugins` means they stay active and survive theme updates.
+This repository contains a WordPress must-use plugin that holds site-specific customizations for the checkout flow (including the digital-content consent), gift downloads, and e-invoicing (e-Računi). Keeping them in `mu-plugins` means they stay active and survive theme updates.
 
 ## Modules
 
@@ -23,6 +23,7 @@ This repository contains a WordPress must-use plugin that holds site-specific cu
 - `eracuni.php` — e-Računi integration
 - `eracuni-monitor.php` — Nightly e-Računi sync check and repair
 - `email-texts.php` — WooCommerce e-mail copy overrides
+- `digital-consent.php` — Digital-content consent: enforced for express checkout, Da/Ne in e-mails
 - `mail-audit.php` — Mail audit/logging utility
 
 Docs: `docs/` (start with `AGENTS.md`).
